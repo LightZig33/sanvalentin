@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Alanna ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background:#0d0d0d;
+    font-family:'Segoe UI', sans-serif;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Nombre brillante */
+.glow{
+    font-size:3rem;
+    margin-top:40px;
+    color:#ff4da6;
+    text-shadow:
+        0 0 5px #ff4da6,
+        0 0 10px #ff4da6,
+        0 0 20px #ff1a75,
+        0 0 40px #ff0066;
+    animation:pulse 2s infinite alternate;
+}
+
+@keyframes pulse{
+    from{ text-shadow:0 0 10px #ff4da6; }
+    to{ text-shadow:0 0 30px #ff0066; }
+}
+
+/* Árbol */
+.tree{
+    position:relative;
+    width:300px;
+    height:300px;
+    margin:40px auto;
+}
+
+.heart{
+    position:absolute;
+    font-size:22px;
+    animation:float 3s infinite alternate;
+}
+
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-10px);}
+}
+
+.trunk{
+    position:absolute;
+    bottom:-40px;
+    left:50%;
+    transform:translateX(-50%);
+    width:20px;
+    height:60px;
+    background:#4b2e2e;
+}
+
+/* Corazones cayendo */
+.falling{
+    position:absolute;
+    top:-10px;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+
+/* Botones */
+.buttons{
+    margin-top:20px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    margin:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff0066;
+    color:white;
+}
+
+#no{
+    background:#444;
+    color:white;
+    position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Música (YouTube autoplay) -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/5QFJ9V8o5s0?autoplay=1&loop=1&playlist=5QFJ9V8o5s0"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<h1 class="glow">Alanna 💖</h1>
+
+<h2>¿Quieres ser mi San Valentín? ❤️</h2>
+
+<div class="tree" id="tree">
+    <div class="trunk"></div>
+</div>
+
+<div class="buttons">
+    <button id="yes">Sí 💘</button>
+    <button id="no">No 😅</button>
+</div>
+
+<script>
+const tree = document.getElementById("tree");
+
+function randomColor(){
+    const colors=["#ff0040","#ff3366","#ff6699","#ff1a1a","#ff4da6"];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+
+/* Crear árbol */
+for(let i=0;i<60;i++){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.color=randomColor();
+    heart.style.left=(Math.random()*200+50)+"px";
+    heart.style.top=(Math.random()*200)+"px";
+    tree.appendChild(heart);
+}
+
+/* Corazones cayendo */
+function createFallingHeart(){
+    let heart=document.createElement("div");
+    heart.classList.add("falling");
+    heart.innerHTML="❤";
+    heart.style.color=randomColor();
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),5000);
+}
+
+setInterval(createFallingHeart,300);
+
+/* Botón NO que se mueve */
+const noBtn=document.getElementById("no");
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*80+"vw";
+    noBtn.style.top=Math.random()*80+"vh";
+});
+
+/* Botón SÍ */
+document.getElementById("yes").addEventListener("click",()=>{
+    alert("Me hiciste el hombre más feliz 😌❤️");
+});
+</script>
+
+</body>
+</html>
